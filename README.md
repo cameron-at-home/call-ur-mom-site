@@ -5,7 +5,29 @@ Static marketing site for [call-ur-mom.com](https://call-ur-mom.com), served by 
 - `index.html`: landing page (static port of the home page design from Claude Design)
 - `privacy.html`: privacy policy for the iOS app
 - `terms.html`: terms of use for the iOS app (Apple's standard EULA plus subscription, free-trial and invite terms)
-- `site.css`: tokens, header, footer and legal page styles shared by every page
+- `blog/index.html`: the blog's list of posts, at /blog/
+- `blog/post-template.html`: the page every new post starts from (not linked or indexed)
+- `blog/<slug>/index.html`: one folder per post, so its URL is /blog/<slug>/
+- `site.css`: tokens, buttons, header, footer, legal page and blog styles shared by every page
+- `sitemap.xml` and `robots.txt`: tell search engines which pages exist
 - `CNAME`: custom domain for GitHub Pages
 
-No build step. Preview locally with `python3 -m http.server` and open http://localhost:8000.
+No build step. Preview locally with `python3 -m http.server` and open http://localhost:8000. Pages use root-relative links (`/site.css`), so serve from the repo root rather than opening files directly.
+
+The site has no analytics, cookies or third-party scripts. Adding any needs a privacy policy update first.
+
+## Adding a blog post
+
+1. **Pick the slug**, the post's URL: lowercase words joined by hyphens, e.g. `why-i-built-call-ur-mom` for /blog/why-i-built-call-ur-mom/. Don't change it after the post is live.
+2. **Copy the template:** `mkdir blog/<slug> && cp blog/post-template.html blog/<slug>/index.html`
+3. **Fill it in.** Replace every `{{...}}` placeholder, including the title, description, slug, dates and photo in the `<head>`. Then delete the `<meta name="robots" content="noindex">` line and the instruction comments. `grep -n '{{' blog/<slug>/index.html` should print nothing.
+   - Keep the closing launch-list line and button as they are.
+   - Link to post 1 (/blog/why-i-built-call-ur-mom/) near the top or bottom.
+4. **Add the photo** to `blog/<slug>/`. The repo is public, so remove its location first: export it from Photos with Location Information turned off, or in Preview use Tools > Show Inspector > GPS > Remove Location Info. Resize it with `sips -Z 1600 blog/<slug>/photo.jpg`, check `mdls -name kMDItemLatitude blog/<slug>/photo.jpg` prints `(null)`, and set the `<img>` width and height to the size `sips -g pixelWidth -g pixelHeight` reports.
+5. **List it on the blog index.** In `blog/index.html`, copy the commented example entry into the `<ol class="post-list">`, newest first. Use the post's title, date and description.
+6. **Add it to `sitemap.xml`:**
+   ```xml
+   <url><loc>https://call-ur-mom.com/blog/<slug>/</loc><lastmod>YYYY-MM-DD</lastmod></url>
+   ```
+   If you later edit a post, update its `<lastmod>`.
+7. **Preview** with `python3 -m http.server`, check the post at phone width, then open a PR. The post goes live when the PR merges.

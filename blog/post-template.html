@@ -1,0 +1,103 @@
+<!doctype html>
+<!--
+  Blog post template. Don't link to this file or add it to sitemap.xml.
+
+  To make a post (full steps in README.md):
+  1. Copy this file to blog/<slug>/index.html, where <slug> is the post's URL,
+     lowercase words joined by hyphens, e.g. blog/why-i-built-call-ur-mom/index.html.
+  2. Replace every {{...}} placeholder. `grep -n '{{' blog/<slug>/index.html` should print nothing.
+  3. Delete the robots noindex line below and these comments.
+  4. Add the post to blog/index.html and sitemap.xml.
+
+  Title: under about 60 characters, using the words people search for.
+  Description: one or two sentences, under about 155 characters. It shows under the title
+  in Google and in link previews, and is reused as the summary on the blog index.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{Post title}} | call-ur-mom</title>
+  <meta name="description" content="{{Description}}">
+  <link rel="canonical" href="https://call-ur-mom.com/blog/{{slug}}/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="call-ur-mom">
+  <meta property="og:title" content="{{Post title}}">
+  <meta property="og:description" content="{{Description}}">
+  <meta property="og:url" content="https://call-ur-mom.com/blog/{{slug}}/">
+  <meta property="og:image" content="https://call-ur-mom.com/blog/{{slug}}/{{photo.jpg}}">
+  <meta property="og:image:alt" content="{{Photo description}}">
+  <meta property="article:published_time" content="{{YYYY-MM-DD}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "{{Post title}}",
+    "description": "{{Description}}",
+    "image": "https://call-ur-mom.com/blog/{{slug}}/{{photo.jpg}}",
+    "datePublished": "{{YYYY-MM-DD}}",
+    "author": {"@type": "Person", "name": "{{Author name}}"},
+    "publisher": {"@type": "Organization", "name": "Call Ur Mom LLC", "url": "https://call-ur-mom.com/"},
+    "mainEntityOfPage": "https://call-ur-mom.com/blog/{{slug}}/"
+  }
+  </script>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <header class="coral-band">
+    <div class="wrap site-header">
+      <a class="logo" href="/">call-ur-mom</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="mailto:support@call-ur-mom.com">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap blog">
+    <a class="back" href="/blog/">&larr; All posts</a>
+    <article>
+      <h1>{{Post title}}</h1>
+      <p class="meta"><time datetime="{{YYYY-MM-DD}}">{{Month D, YYYY}}</time></p>
+
+      <p>{{First paragraph. Use the words people search for.}}</p>
+
+      <!--
+        Every post links to post 1, the origin story, near the top or the bottom.
+        Post 1's planned URL is /blog/why-i-built-call-ur-mom/. If it ships under another slug,
+        change it here and in every post. Post 1 itself leaves this out.
+      -->
+      <p>{{Sentence that links to post 1:}} <a href="/blog/why-i-built-call-ur-mom/">{{link text}}</a>.</p>
+
+      <h2>{{Section heading}}</h2>
+      <p>{{Paragraph}}</p>
+
+      <!--
+        One real photo or screenshot, saved next to this file in blog/<slug>/.
+        Remove location data and resize it first (README.md), then set width and height
+        to its pixel size so the page doesn't jump while it loads.
+      -->
+      <figure>
+        <img src="{{photo.jpg}}" alt="{{Photo description}}" width="{{1600}}" height="{{1200}}" loading="lazy">
+        <figcaption>{{Caption, or delete this line}}</figcaption>
+      </figure>
+
+      <p>{{Paragraph}}</p>
+    </article>
+
+    <!-- Every post ends with this line and button. Keep it as is. -->
+    <aside class="launch-cta coral-band">
+      <p>I'm building call-ur-mom, an app that locks your apps until you call. It's launching early next year.</p>
+      <a class="btn btn-white" href="https://docs.google.com/forms/d/e/1FAIpQLSeAqyH70mUtDRnhH7kzeP2gv_HnCuKM938YQqjuLBIFIX7AAw/viewform" target="_blank" rel="noopener">Join the list</a>
+    </aside>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>&copy; 2026 Call Ur Mom LLC &middot; <a href="/privacy.html">Privacy policy</a> &middot; <a href="/terms.html">Terms of Use</a></span>
+      <span>Questions? <a href="mailto:support@call-ur-mom.com">support@call-ur-mom.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>
