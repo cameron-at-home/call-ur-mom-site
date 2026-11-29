@@ -44,7 +44,7 @@ h1,h2,p,ol{margin:0}
 
 /* Footer: links are 44px tall, so the padding gives back what they add to the 18px line */
 .site-footer{border-top:1px solid var(--ink-rule)}
-.footer-row{padding-top:11px;padding-bottom:27px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;font-size:13px;line-height:18px;color:var(--muted-on-ink)}
+.footer-row{padding-top:11px;padding-bottom:27px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;font-size:13px;line-height:18px;color:var(--muted-on-ink)}
 .footer-row a{display:inline-flex;align-items:center;min-height:44px;color:var(--cream)}
 
 /* Privacy, Terms and blog pages: one readable column */
