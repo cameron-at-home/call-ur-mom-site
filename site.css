@@ -1,4 +1,4 @@
-/* Shared by every page: tokens, page base, header and footer. */
+/* Shared by every page: tokens, page base, buttons, header and footer. */
 :root{
   color-scheme:dark;
   --coral:#C2513C;
@@ -26,6 +26,14 @@ h1,h2,p,ol{margin:0}
 
 .wrap{max-width:1200px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
 .coral-band{background:var(--coral);color:var(--white)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:56px;padding:0 24px;border-radius:16px;font-size:17px;font-weight:600;text-decoration:none}
+.btn-white{background:var(--white);color:var(--coral-deep)}
+.btn-outline{border:1.5px solid rgba(255,255,255,.45);color:var(--white)}
+.btn-cream{background:var(--cream);color:var(--ink)}
+.btn-ink{background:var(--ink-raised);color:var(--cream)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
 
 /* Header */
 .site-header{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
