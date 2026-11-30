@@ -10,6 +10,9 @@ Static marketing site for [call-ur-mom.com](https://call-ur-mom.com), served by 
 - `blog/<slug>/index.html`: one folder per post, so its URL is /blog/<slug>/
 - `site.css`: tokens, buttons, header, footer, legal page and blog styles shared by every page
 - `sitemap.xml` and `robots.txt`: tell search engines which pages exist
+- `404.html`: the page GitHub Pages shows for any address that doesn't exist
+- `favicon.ico`, `favicon-96.png` and `apple-touch-icon.png`: the site icon, made from the app icon. Every page links all three in its `<head>`
+- `og-image.png`: the 1200×630 preview card shown when the home page is shared in a message or post
 - `CNAME`: custom domain for GitHub Pages
 
 No build step. Preview locally with `python3 -m http.server` and open http://localhost:8000. Pages use root-relative links (`/site.css`), so serve from the repo root rather than opening files directly.
