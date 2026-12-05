@@ -11,6 +11,8 @@ Static marketing site for [call-ur-mom.com](https://call-ur-mom.com), served by 
 - `site.css`: tokens, buttons, header, footer, legal page and blog styles shared by every page
 - `sitemap.xml` and `robots.txt`: tell search engines which pages exist
 - `404.html`: the page GitHub Pages shows for any address that doesn't exist
+- `invite.html` and `invite.js`: the invite page at /invite?code=K7Q4MZ that invite links open when the app isn't installed. It shows a code only when it has the server's format (6 characters from `23456789ABCDEFGHJKMNPQRSTUVWXYZ`), and otherwise shows just the App Store button. Not in the sitemap, and marked noindex
+- `.well-known/apple-app-site-association`: tells iOS to open /invite links in the app (release and `.dev` builds). GitHub Pages serves this dot-folder because of `.nojekyll`. Apple's CDN caches it, so check https://app-site-association.cdn-apple.com/a/v1/call-ur-mom.com after changing it
 - `favicon.ico`, `favicon-96.png` and `apple-touch-icon.png`: the site icon, made from the app icon. Every page links all three in its `<head>`
 - `og-image.png`: the 1200×630 preview card shown when the home page is shared in a message or post
 - `CNAME`: custom domain for GitHub Pages

@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "2Z296UTNB3.com.callurmom.CallUrMom",
+          "3362BSKU79.com.callurmom.CallUrMom.dev"
+        ],
+        "components": [
+          {
+            "/": "/invite",
+            "comment": "Invite links, /invite?code=K7Q4MZ. The app reads the code and opens normally when it's missing or malformed."
+          }
+        ]
+      }
+    ]
+  }
+}
