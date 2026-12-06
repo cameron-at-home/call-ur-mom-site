@@ -5,6 +5,7 @@ Static marketing site for [call-ur-mom.com](https://call-ur-mom.com), served by 
 - `index.html`: landing page (static port of the home page design from Claude Design)
 - `privacy.html`: privacy policy for the iOS app
 - `terms.html`: terms of use for the iOS app (Apple's standard EULA plus subscription, free-trial and invite terms)
+- `support.html`: the support page, at /support for the App Store listing's support URL: contacting us, the subscription, deleting your account and invites. Every page's Support link goes here
 - `blog/index.html`: the blog's list of posts, at /blog/
 - `blog/post-template.html`: the page every new post starts from (not linked or indexed)
 - `blog/<slug>/index.html`: one folder per post, so its URL is /blog/<slug>/
