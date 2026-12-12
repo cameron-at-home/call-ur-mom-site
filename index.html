@@ -44,6 +44,72 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://call-ur-mom.com/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the lock work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At call time, the apps you choose lock until you call. Call from the app and confirm the call when you come back, or log a phone call, FaceTime call or visit you already had, and your apps unlock. The lock is built on Apple's Screen Time, and you can turn it off to keep just the reminders."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if there's an emergency, or I really need my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You're never stuck. During a lock you can snooze it for 15 minutes (3 times per call time unless you change it in Settings), skip today (just not twice in a row), or log a call you already made. Apps already on your Always allowed list stay open during a lock."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the app see my calls, contacts or messages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only what it needs, and it keeps that on your iPhone. It can tell whether a call you start from the app connected, but iOS never gives it your call history or your messages, or tells it who you called. With your permission it reads your contacts so you can pick people, and saves only the ones you add."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "call-ur-mom is free for 3 months with up to 3 people. After that, Premium is $2.99 a month or $29.99 a year in the US, and keeps up to 10 people. Apple bills it through the App Store, and you can cancel any time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which iPhones does it work on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any iPhone running iOS 17 or later. call-ur-mom is an iPhone app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it only for calling my mom?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Add anyone from your Contacts: parents, grandparents, siblings, or friends who moved away. The free trial covers up to 3 people, and Premium keeps up to 10."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When does it launch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Early 2027, on the App Store. Join the list and we'll send you one email when it's out."
+      }
+    }
+  ]
+}
+</script>
+<link rel="alternate" type="application/rss+xml" title="Letters home" href="/blog/feed.xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -124,6 +190,20 @@
 .privacy-note span{font-size:15px;line-height:22px;color:var(--charcoal)}
 /* Inline padding grows the tap target without moving the surrounding text */
 .privacy-note a{padding:13px 0;color:var(--sage-deep);font-weight:600}
+
+/* FAQ and From the blog: the How it works heading, rules and type */
+.faq{padding-top:var(--band);padding-bottom:var(--band);display:flex;flex-direction:column;gap:40px}
+.faq h3{margin:0}
+.faq-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px 40px}
+.from-blog{padding-top:0;padding-bottom:0}
+.from-blog .how-intro a{padding:12px 0;color:var(--cream);text-underline-offset:3px}
+/* Each card is one link: the title's link stretches over the whole card */
+.post-card{position:relative}
+.post-card .step-title a{color:var(--cream);text-decoration:none}
+.post-card .step-title a::after{content:"";position:absolute;inset:0}
+.post-card:hover .step-title a{text-decoration:underline;text-underline-offset:4px}
+.post-card:focus-within{outline:2px solid var(--coral-bright);outline-offset:4px}
+.post-card .step-title a:focus-visible{outline:none}
 
 /* Close */
 .close{max-width:1200px;margin:0 auto;box-sizing:border-box;padding:clamp(80px,10vw,144px) var(--gutter);display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
@@ -241,6 +321,76 @@
           <svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
           <span>Built on Apple's Screen Time, so your app usage never leaves your phone. <a href="privacy.html">Read our privacy policy</a></span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <div class="how-head">
+        <h2 class="how-title" id="faq-title">Questions, answered.</h2>
+        <p class="how-intro">How the lock works, what the app can see, and what it costs.</p>
+      </div>
+      <!-- The FAQPage data in <head> repeats these questions and answers word for word. Change both together. -->
+      <div class="faq-list">
+        <div class="step">
+          <h3 class="step-title">How does the lock work?</h3>
+          <p class="step-text">At call time, the apps you choose lock until you call. Call from the app and confirm the call when you come back, or log a phone call, FaceTime call or visit you already had, and your apps unlock. The lock is built on Apple's Screen Time, and you can turn it off to keep just the reminders.</p>
+        </div>
+        <div class="step">
+          <h3 class="step-title">What if there's an emergency, or I really need my phone?</h3>
+          <p class="step-text">You're never stuck. During a lock you can snooze it for 15 minutes (3 times per call time unless you change it in Settings), skip today (just not twice in a row), or log a call you already made. Apps already on your Always allowed list stay open during a lock.</p>
+        </div>
+        <div class="step">
+          <h3 class="step-title">Can the app see my calls, contacts or messages?</h3>
+          <p class="step-text">Only what it needs, and it keeps that on your iPhone. It can tell whether a call you start from the app connected, but iOS never gives it your call history or your messages, or tells it who you called. With your permission it reads your contacts so you can pick people, and saves only the ones you add.</p>
+        </div>
+        <div class="step">
+          <h3 class="step-title">How much does it cost?</h3>
+          <p class="step-text">call-ur-mom is free for 3 months with up to 3 people. After that, Premium is $2.99 a month or $29.99 a year in the US, and keeps up to 10 people. Apple bills it through the App Store, and you can cancel any time.</p>
+        </div>
+        <div class="step">
+          <h3 class="step-title">Which iPhones does it work on?</h3>
+          <p class="step-text">Any iPhone running iOS 17 or later. call-ur-mom is an iPhone app.</p>
+        </div>
+        <div class="step">
+          <h3 class="step-title">Is it only for calling my mom?</h3>
+          <p class="step-text">No. Add anyone from your Contacts: parents, grandparents, siblings, or friends who moved away. The free trial covers up to 3 people, and Premium keeps up to 10.</p>
+        </div>
+        <div class="step">
+          <h3 class="step-title">When does it launch?</h3>
+          <p class="step-text">Early 2027, on the App Store. Join the list and we'll send you one email when it's out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="from-blog-title">
+    <div class="wrap faq from-blog">
+      <div class="how-head">
+        <h2 class="how-title" id="from-blog-title">From the blog</h2>
+        <p class="how-intro">Letters home, by <a href="about.html">Cameron</a>, who's building call-ur-mom.</p>
+      </div>
+      <!-- The three newest letters, newest first, with the excerpts from the blog index (README.md). -->
+      <ol class="steps">
+        <li class="step post-card step-first">
+          <time class="step-number" datetime="2026-11-29">November 29, 2026</time>
+          <h3 class="step-title"><a href="blog/screen-time-apps-won-now-what/">Screen time apps won. Now what?</a></h3>
+          <p class="step-text">I went from a couple of hours a day on social media to under 10 minutes with a screen time app.</p>
+        </li>
+        <li class="step post-card">
+          <time class="step-number" datetime="2026-11-28">November 28, 2026</time>
+          <h3 class="step-title"><a href="blog/keeping-in-touch-with-friends-who-moved-away/">I'm bad at keeping in touch with friends who moved away</a></h3>
+          <p class="step-text">I'm usually the friend who moved away.</p>
+        </li>
+        <li class="step post-card">
+          <time class="step-number" datetime="2026-11-27">November 27, 2026</time>
+          <h3 class="step-title"><a href="blog/why-reminders-never-worked/">Why reminders never worked for me (and what did)</a></h3>
+          <p class="step-text">Reminders, calendar events and resolutions never got me to call my parents.</p>
+        </li>
+      </ol>
+      <div class="btn-row">
+        <a class="btn btn-ink" href="blog/">Read all the letters</a>
       </div>
     </div>
   </section>
