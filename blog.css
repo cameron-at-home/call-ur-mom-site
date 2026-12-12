@@ -1,0 +1,126 @@
+/* Blog pages only ("Letters home"): a light paper look with Fraunces headings. Load after site.css. */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 600;font-display:swap;src:url(/fonts/fraunces-italic-latin.woff2) format('woff2')}
+
+:root{
+  color-scheme:light;
+  --coral-tint:#FBE1D9;
+  --letter-tint:#FFF3EF;
+  --dashed-rule:#D9D2CB;
+  --body-text:#4A4440;
+  --quote-mark:#F4A08F;
+  --serif:'Fraunces',Georgia,serif;
+}
+body{background:var(--cream);color:var(--charcoal)}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
+a{color:var(--coral-deep)}
+a:hover{color:var(--charcoal)}
+:focus-visible{outline:2px solid var(--coral-deep);outline-offset:3px}
+
+/* Header and footer on paper */
+.site-header a{color:var(--charcoal)}
+.site-header .logo{color:var(--coral-deep)}
+.site-nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:6px}
+.site-header .nav-join{background:var(--charcoal);color:var(--white)}
+.site-footer{border-top-color:var(--paper-rule)}
+.footer-row{color:var(--muted-on-white)}
+.footer-row a{color:var(--coral-deep)}
+
+.btn-charcoal{background:var(--charcoal);color:var(--white)}
+.btn-charcoal:hover{color:var(--white)}
+.btn-sand{height:48px;padding:0 20px;border-radius:14px;font-size:16px;background:var(--sand);color:var(--charcoal)}
+
+/* Shared letter pieces */
+.letter{position:relative;box-sizing:border-box;background:var(--white);border:1px solid var(--paper-rule);border-radius:20px;display:flex;flex-direction:column}
+/* The stamp in each letter's top right corner. Decorative, so marked aria-hidden in the markup. */
+.stamp{position:absolute;top:28px;right:28px;width:64px;height:78px;border-radius:6px;background:var(--coral-tint);outline:3px dotted var(--white);outline-offset:-7px;display:flex;align-items:center;justify-content:center;transform:rotate(4deg)}
+.stamp svg{width:28px;height:28px;fill:var(--coral)}
+.letter-no{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--coral-deep)}
+.letter-meta{display:flex;align-items:baseline;gap:12px;font-size:14px;line-height:20px;font-weight:600;color:var(--muted-on-white)}
+.letter-meta .letter-no{font-size:17px}
+.avatar{flex:0 0 auto;display:block;width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--sage-tint)}
+.sign-off{font-family:var(--serif);font-style:italic;color:var(--charcoal)}
+.section-title{font-family:var(--serif);font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.015em}
+
+/* Letter cards: the index grid and "Keep reading". Each card is one link. */
+.letter-grid{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--card-min,420px)),1fr));gap:20px}
+.letter-card{position:relative;box-sizing:border-box;background:var(--white);border:1px solid var(--paper-rule);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px;color:var(--charcoal);text-decoration:none}
+.letter-card.start-here{background:var(--letter-tint);border-color:var(--coral-tint)}
+.letter-card:hover{border-color:var(--dashed-rule)}
+.letter-card:focus-within{outline:2px solid var(--coral-deep);outline-offset:3px}
+.letter-card:focus-within a:focus-visible{outline:none}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card-top .letter-no{font-size:20px;line-height:26px}
+.card-date{font-size:14px;line-height:20px;color:var(--muted-on-white)}
+.card-title{font-family:var(--serif);font-size:26px;line-height:32px;font-weight:500;letter-spacing:-.015em;text-wrap:balance}
+.card-title a{color:var(--charcoal);text-decoration:none}
+/* Stretches the title link over the whole card so the card is one tap target */
+.card-title a::after{content:"";position:absolute;inset:0;border-radius:20px}
+.card-excerpt{font-size:16px;line-height:24px;color:var(--muted-on-white)}
+.start-here .card-excerpt{color:var(--body-text)}
+
+/* The P.S. that asks readers to join the launch list */
+.ps-label{font-family:var(--serif);font-style:italic;color:var(--coral-deep)}
+
+/* Blog index */
+.letters-hero{max-width:900px;margin:0 auto;padding:48px var(--gutter) 56px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.eyebrow{font-size:14px;line-height:20px;font-weight:600;color:var(--muted-on-white)}
+.letters-hero h1{font-family:var(--serif);font-size:clamp(52px,7vw,92px);line-height:.98;font-weight:500;letter-spacing:-.03em;text-wrap:balance}
+.letters-hero h1 em{font-style:italic;color:var(--coral-deep)}
+.letters-hero p{max-width:560px;font-size:20px;line-height:30px;color:var(--muted-on-white);text-wrap:pretty}
+.letters-index{max-width:1040px;margin:0 auto;padding:0 var(--gutter) 80px;box-sizing:border-box;display:flex;flex-direction:column;gap:56px}
+.featured{padding:clamp(32px,5vw,64px);gap:24px}
+.featured h2{max-width:680px;font-family:var(--serif);font-size:clamp(36px,4vw,52px);line-height:1.04;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.featured h2 a{color:var(--charcoal);text-decoration:none}
+.featured h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.featured-excerpt{max-width:720px;font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);line-height:1.4;font-style:italic;color:var(--body-text);text-wrap:pretty}
+.featured-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding-top:24px;border-top:1px dashed var(--dashed-rule)}
+.from{display:flex;align-items:center;gap:12px}
+.from .sign-off{font-size:20px;line-height:26px}
+.earlier{display:flex;flex-direction:column;gap:20px}
+.ps{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:clamp(32px,5vw,56px) clamp(16px,4vw,48px);border-top:1px solid var(--dashed-rule)}
+.ps .ps-label{font-size:36px;line-height:40px}
+.ps p{max-width:600px;font-size:19px;line-height:29px;color:var(--body-text);text-wrap:pretty}
+.ps .btn{margin-top:8px;padding:0 28px}
+
+/* Post page */
+.letters-article{max-width:880px;margin:0 auto;padding:16px var(--gutter) 80px;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start}
+.letters-article>.letter,.letters-article>.keep-reading{align-self:stretch}
+.back-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;color:var(--muted-on-white);text-decoration:none}
+.back-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.letter-page{margin-top:24px;padding:clamp(28px,6vw,72px) clamp(24px,7vw,96px);gap:22px}
+.letter-head{display:flex;flex-direction:column;gap:20px;padding-bottom:28px;border-bottom:1px dashed var(--dashed-rule)}
+.letter-head h1{max-width:600px;font-family:var(--serif);font-size:clamp(38px,5vw,56px);line-height:1.04;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.byline{display:flex;align-items:center;gap:12px;font-size:15px;line-height:20px;color:var(--muted-on-white)}
+.byline strong{color:var(--charcoal);font-weight:600}
+.letter-page>p,.letter-page li{font-size:19px;line-height:32px;color:var(--body-text);text-wrap:pretty}
+.letter-page .lead{font-family:var(--serif);font-size:24px;line-height:36px;color:var(--charcoal)}
+.letter-page h2{margin-top:16px;font-family:var(--serif);font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.015em}
+.letter-page ul{padding-left:1.25rem}
+.letter-page a:not(.btn){font-weight:600;text-underline-offset:3px}
+.letter-page figure{margin:12px 0;display:flex;flex-direction:column;gap:12px}
+.letter-page img:not(.avatar){display:block;width:100%;height:auto;margin:0 auto;border-radius:16px;background:var(--sand)}
+.letter-page .phone-shot img{width:min(100%,320px)}
+.letter-page .portrait img{width:min(100%,480px)}
+.letter-page .pair{display:grid;gap:12px}
+@media (min-width:560px){.letter-page .pair{grid-template-columns:1fr 1fr}}
+.letter-page figcaption{font-size:14px;line-height:20px;color:var(--muted-on-white);text-align:center}
+/* One sentence of the post, lifted out of its paragraph and shown large */
+.pull-quote{margin:20px 0;padding:32px 0;border-top:1px solid var(--paper-rule);border-bottom:1px solid var(--paper-rule);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.quote-mark{height:36px;font-family:var(--serif);font-size:72px;line-height:.5;color:var(--quote-mark)}
+.letter-page .pull-quote p{max-width:560px;font-family:var(--serif);font-style:italic;font-size:28px;line-height:38px;color:var(--charcoal);text-wrap:balance}
+.letter-page .sign-off{margin-top:12px;font-size:26px;line-height:32px}
+.ps-inline{margin-top:20px;padding-top:32px;border-top:1px dashed var(--dashed-rule);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+.ps-inline div{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ps-inline .ps-label{font-size:30px;line-height:34px}
+.letter-page .ps-inline p{font-size:17px;line-height:26px;color:var(--body-text)}
+.ps-inline .btn{padding:0 28px}
+.keep-reading{margin-top:56px;display:flex;flex-direction:column;gap:20px;--card-min:340px}
+.keep-reading .card-title{font-size:24px;line-height:30px}
+
+/* Phones: a smaller stamp, and room beside it so the date and title don't run under it */
+@media (max-width:639px){
+  .stamp{top:16px;right:16px;width:48px;height:58px;outline-offset:-6px}
+  .stamp svg{width:22px;height:22px}
+  .featured>.letter-meta,.featured h2,.letter-head .letter-meta,.letter-head h1{padding-right:48px}
+}

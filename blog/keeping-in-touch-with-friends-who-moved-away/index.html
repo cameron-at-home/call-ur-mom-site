@@ -23,7 +23,7 @@
     "description": "I'm usually the friend who moved away. Every friendship that's faded for me faded the same way: nobody did anything wrong, we just stopped calling.",
     "image": "https://call-ur-mom.com/blog/keeping-in-touch-with-friends-who-moved-away/friends.jpg",
     "datePublished": "2026-11-28",
-    "author": {"@type": "Person", "name": "Cameron"},
+    "author": {"@type": "Person", "name": "Cameron", "image": "https://call-ur-mom.com/blog/cameron.jpg"},
     "publisher": {"@type": "Organization", "name": "Call Ur Mom LLC", "url": "https://call-ur-mom.com/"},
     "mainEntityOfPage": "https://call-ur-mom.com/blog/keeping-in-touch-with-friends-who-moved-away/"
   }
@@ -31,27 +31,34 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/blog.css">
 </head>
 <body>
-  <header class="coral-band">
+  <header>
     <div class="wrap site-header">
       <a class="logo" href="/">call-ur-mom</a>
       <nav class="site-nav" aria-label="Main">
         <a href="/#how">How it works</a>
-        <a href="/blog/">Blog</a>
+        <a href="/blog/" aria-current="true">Blog</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/support.html">Support</a>
+        <a class="nav-join" href="https://docs.google.com/forms/d/e/1FAIpQLSeAqyH70mUtDRnhH7kzeP2gv_HnCuKM938YQqjuLBIFIX7AAw/viewform" target="_blank" rel="noopener">Join the list</a>
       </nav>
     </div>
   </header>
-  <main class="wrap blog">
-    <a class="back" href="/blog/">&larr; All posts</a>
-    <article>
-      <h1>I'm bad at keeping in touch with friends who moved away</h1>
-      <p class="meta"><time datetime="2026-11-28">November 28, 2026</time></p>
+  <main class="letters-article">
+    <a class="back-link" href="/blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All letters</a>
+    <article class="letter letter-page">
+      <span class="stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.6 4.5c2.2 0 3.6 1.3 4.4 2.6.8-1.3 2.2-2.6 4.4-2.6 3.6 0 5.7 3.8 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
+      <header class="letter-head">
+        <p class="letter-meta"><span class="letter-no">No. 4</span><time datetime="2026-11-28">November 28, 2026</time></p>
+        <h1>I'm bad at keeping in touch with friends who moved away</h1>
+        <p class="byline"><img class="avatar" src="/blog/cameron.jpg" alt="" width="48" height="48"><span>By <strong>Cameron</strong>, building call-ur-mom</span></p>
+      </header>
 
-      <p>I got to see one of my best friends over Thanksgiving. We've been friends since the first day of kindergarten. It was great to catch up, and there were so many things I hadn't heard about in his life since the last time I saw him, almost a year ago. We simply hadn't taken the time to call or FaceTime since.</p>
+      <p class="lead">I got to see one of my best friends over Thanksgiving. We've been friends since the first day of kindergarten. It was great to catch up, and there were so many things I hadn't heard about in his life since the last time I saw him, almost a year ago. We simply hadn't taken the time to call or FaceTime since.</p>
 
       <p>That's how it goes with keeping in touch with friends who moved away. Every friendship that's faded for me has faded the same way: nobody did anything wrong, we just stopped calling.</p>
 
@@ -67,7 +74,12 @@
 
       <h2>A year's worth of news in one night</h2>
       <p>Catching up with my friend over Thanksgiving, I kept hearing things for the first time. Things I could have heard about on a 20-minute call in March or July. Instead, I got a year's worth all at once. My friend had moved to a new town and started a new relationship.</p>
-      <p>It was great. It also made me realize how much I'd missed. I would love to hear that stuff more often, as it happens, not a year later.</p>
+      <p>It was great. It also made me realize how much I'd missed.</p>
+
+      <blockquote class="pull-quote">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <p>I would love to hear that stuff more often, as it happens, not a year later.</p>
+      </blockquote>
 
       <h2>Teammates and college friends</h2>
       <p>I got to play sports all through high school and college, and some of my best friends came from those teams. But because we're doing different things and living in different places now, I don't stay in touch with those friends as much. It's always a blast when we do get together, whether it's to play hoops or grab a meal and catch up. It's so much fun.</p>
@@ -89,12 +101,33 @@
 
       <h2>A small challenge</h2>
       <p>Think of one friend who moved away, or one friend you moved away from, and call them this week. No reason needed.</p>
+
+      <p class="sign-off">Love, Cameron</p>
+
+      <aside class="ps-inline" aria-label="Join the launch list">
+        <div>
+          <span class="ps-label">P.S.</span>
+          <p>I'm building call-ur-mom, an app that locks your apps until you call. It's launching early next year.</p>
+        </div>
+        <a class="btn btn-charcoal" href="https://docs.google.com/forms/d/e/1FAIpQLSeAqyH70mUtDRnhH7kzeP2gv_HnCuKM938YQqjuLBIFIX7AAw/viewform" target="_blank" rel="noopener">Join the list</a>
+      </aside>
     </article>
 
-    <aside class="launch-cta coral-band">
-      <p>I'm building call-ur-mom, an app that locks your apps until you call. It's launching early next year.</p>
-      <a class="btn btn-white" href="https://docs.google.com/forms/d/e/1FAIpQLSeAqyH70mUtDRnhH7kzeP2gv_HnCuKM938YQqjuLBIFIX7AAw/viewform" target="_blank" rel="noopener">Join the list</a>
-    </aside>
+    <nav class="keep-reading" aria-labelledby="keep-reading-title">
+      <h2 class="section-title" id="keep-reading-title">Keep reading</h2>
+      <div class="letter-grid">
+        <a class="letter-card" href="/blog/screen-time-apps-won-now-what/">
+          <span class="card-top"><span class="letter-no">Next · No. 5</span><time class="card-date" datetime="2026-11-29">Nov 29</time></span>
+          <span class="card-title">Screen time apps won. Now what?</span>
+          <span class="card-excerpt">I went from a couple of hours a day on social media to under 10 minutes with a screen time app.</span>
+        </a>
+        <a class="letter-card" href="/blog/why-reminders-never-worked/">
+          <span class="card-top"><span class="letter-no">Previous · No. 3</span><time class="card-date" datetime="2026-11-27">Nov 27</time></span>
+          <span class="card-title">Why reminders never worked for me (and what did)</span>
+          <span class="card-excerpt">Reminders, calendar events and resolutions never got me to call my parents.</span>
+        </a>
+      </div>
+    </nav>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-row">

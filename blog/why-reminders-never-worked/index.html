@@ -23,7 +23,7 @@
     "description": "Reminders, calendar events and resolutions never got me to call my parents. They come at the wrong time, cost nothing to ignore, and forget every call.",
     "image": "https://call-ur-mom.com/blog/why-reminders-never-worked/reminder.png",
     "datePublished": "2026-11-27",
-    "author": {"@type": "Person", "name": "Cameron"},
+    "author": {"@type": "Person", "name": "Cameron", "image": "https://call-ur-mom.com/blog/cameron.jpg"},
     "publisher": {"@type": "Organization", "name": "Call Ur Mom LLC", "url": "https://call-ur-mom.com/"},
     "mainEntityOfPage": "https://call-ur-mom.com/blog/why-reminders-never-worked/"
   }
@@ -31,27 +31,34 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/blog.css">
 </head>
 <body>
-  <header class="coral-band">
+  <header>
     <div class="wrap site-header">
       <a class="logo" href="/">call-ur-mom</a>
       <nav class="site-nav" aria-label="Main">
         <a href="/#how">How it works</a>
-        <a href="/blog/">Blog</a>
+        <a href="/blog/" aria-current="true">Blog</a>
         <a href="/privacy.html">Privacy</a>
         <a href="/support.html">Support</a>
+        <a class="nav-join" href="https://docs.google.com/forms/d/e/1FAIpQLSeAqyH70mUtDRnhH7kzeP2gv_HnCuKM938YQqjuLBIFIX7AAw/viewform" target="_blank" rel="noopener">Join the list</a>
       </nav>
     </div>
   </header>
-  <main class="wrap blog">
-    <a class="back" href="/blog/">&larr; All posts</a>
-    <article>
-      <h1>Why reminders never worked for me (and what did)</h1>
-      <p class="meta"><time datetime="2026-11-27">November 27, 2026</time></p>
+  <main class="letters-article">
+    <a class="back-link" href="/blog/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>All letters</a>
+    <article class="letter letter-page">
+      <span class="stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.6 4.5c2.2 0 3.6 1.3 4.4 2.6.8-1.3 2.2-2.6 4.4-2.6 3.6 0 5.7 3.8 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
+      <header class="letter-head">
+        <p class="letter-meta"><span class="letter-no">No. 3</span><time datetime="2026-11-27">November 27, 2026</time></p>
+        <h1>Why reminders never worked for me (and what did)</h1>
+        <p class="byline"><img class="avatar" src="/blog/cameron.jpg" alt="" width="48" height="48"><span>By <strong>Cameron</strong>, building call-ur-mom</span></p>
+      </header>
 
-      <p>For years I tried to remember to call my parents with reminders: calendar events, phone reminders, New Year's resolutions. None of them worked.</p>
+      <p class="lead">For years I tried to remember to call my parents with reminders: calendar events, phone reminders, New Year's resolutions. None of them worked.</p>
 
       <p>Here's what a reminder actually asks of you. It shows up at a set time, usually while you're doing something else. To make use of it, you have to hit a button, hope you're not busy at that moment, and then still take the initiative to actually do the thing.</p>
 
@@ -64,7 +71,12 @@
 
       <h2>What I tried</h2>
       <p>I've set New Year's resolutions to call home more. I've added recurring calendar events. I've set phone reminders. Every time, I'd find myself forgetting, running out of time, or just not wanting to sit down and commit time to it.</p>
-      <p>It wasn't because I didn't care. I've found that I'm the type of person that needs a bit of a push. And a reminder isn't a push. It's a suggestion.</p>
+      <p>It wasn't because I didn't care. I've found that I'm the type of person that needs a bit of a push.</p>
+
+      <blockquote class="pull-quote">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <p>A reminder isn't a push. It's a suggestion.</p>
+      </blockquote>
 
       <h2>Reason 1: they come at the wrong time</h2>
       <p>A reminder comes at a time, and very often that time is when you're doing something else. You're at work, you're driving, you're in the middle of dinner.</p>
@@ -89,12 +101,33 @@
 
       <h2>If reminders haven't worked for you either</h2>
       <p>You're not lazy, and you don't care any less. You probably just need a bigger push than a notification can give you. I know I did.</p>
+
+      <p class="sign-off">Love, Cameron</p>
+
+      <aside class="ps-inline" aria-label="Join the launch list">
+        <div>
+          <span class="ps-label">P.S.</span>
+          <p>I'm building call-ur-mom, an app that locks your apps until you call. It's launching early next year.</p>
+        </div>
+        <a class="btn btn-charcoal" href="https://docs.google.com/forms/d/e/1FAIpQLSeAqyH70mUtDRnhH7kzeP2gv_HnCuKM938YQqjuLBIFIX7AAw/viewform" target="_blank" rel="noopener">Join the list</a>
+      </aside>
     </article>
 
-    <aside class="launch-cta coral-band">
-      <p>I'm building call-ur-mom, an app that locks your apps until you call. It's launching early next year.</p>
-      <a class="btn btn-white" href="https://docs.google.com/forms/d/e/1FAIpQLSeAqyH70mUtDRnhH7kzeP2gv_HnCuKM938YQqjuLBIFIX7AAw/viewform" target="_blank" rel="noopener">Join the list</a>
-    </aside>
+    <nav class="keep-reading" aria-labelledby="keep-reading-title">
+      <h2 class="section-title" id="keep-reading-title">Keep reading</h2>
+      <div class="letter-grid">
+        <a class="letter-card" href="/blog/keeping-in-touch-with-friends-who-moved-away/">
+          <span class="card-top"><span class="letter-no">Next · No. 4</span><time class="card-date" datetime="2026-11-28">Nov 28</time></span>
+          <span class="card-title">I'm bad at keeping in touch with friends who moved away</span>
+          <span class="card-excerpt">I'm usually the friend who moved away.</span>
+        </a>
+        <a class="letter-card" href="/blog/people-i-keep-meaning-to-call/">
+          <span class="card-top"><span class="letter-no">Previous · No. 2</span><time class="card-date" datetime="2026-11-26">Nov 26</time></span>
+          <span class="card-title">The people I keep meaning to call</span>
+          <span class="card-excerpt">I come from a family of seven, with grandparents, cousins and old friends far away.</span>
+        </a>
+      </div>
+    </nav>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-row">

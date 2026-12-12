@@ -6,10 +6,13 @@ Static marketing site for [call-ur-mom.com](https://call-ur-mom.com), served by 
 - `privacy.html`: privacy policy for the iOS app
 - `terms.html`: terms of use for the iOS app (Apple's standard EULA plus subscription, free-trial and invite terms)
 - `support.html`: the support page, at /support for the App Store listing's support URL: contacting us, the subscription, deleting your account and invites. Every page's Support link goes here
-- `blog/index.html`: the blog's list of posts, at /blog/
+- `blog/index.html`: the blog index ("Letters home"), at /blog/: the newest letter as a featured card, then every earlier letter as a card
 - `blog/post-template.html`: the page every new post starts from (not linked or indexed)
 - `blog/<slug>/index.html`: one folder per post, so its URL is /blog/<slug>/
-- `site.css`: tokens, buttons, header, footer, legal page and blog styles shared by every page
+- `blog/cameron.jpg`: the author photo shown next to "Love, Cameron" and in each post's byline
+- `blog.css`: the blog's light paper theme (Fraunces headings, letter cards, stamp), loaded only by blog pages after `site.css`. Blog pages are light only, while the rest of the site is dark
+- `fonts/`: Fraunces, self-hosted (Latin subset, roman and italic) under the SIL Open Font License in `fonts/OFL.txt`. Don't load it from Google Fonts, which would send each visitor's IP address to Google
+- `site.css`: tokens, buttons, header, footer and the Privacy, Terms, Support and 404 page styles shared by every page
 - `sitemap.xml` and `robots.txt`: tell search engines which pages exist
 - `404.html`: the page GitHub Pages shows for any address that doesn't exist
 - `invite.html` and `invite.js`: the invite page at /invite?code=K7Q4MZ that invite links open when the app isn't installed. It shows a code only when it has the server's format (6 characters from `23456789ABCDEFGHJKMNPQRSTUVWXYZ`), and otherwise shows just the App Store button. Not in the sitemap, and marked noindex
@@ -24,16 +27,24 @@ The site has no analytics, cookies or third-party scripts. Adding any needs a pr
 
 ## Adding a blog post
 
+Posts are letters, numbered in the order they went live: No. 1 is the oldest. Each one has a short **excerpt** (one line from its opening, shown on the letter cards) and a **pull quote** (one sentence lifted out of the post). Both also sit at the top of the post's page in Notion.
+
 1. **Pick the slug**, the post's URL: lowercase words joined by hyphens, e.g. `why-i-built-call-ur-mom` for /blog/why-i-built-call-ur-mom/. Don't change it after the post is live.
 2. **Copy the template:** `mkdir blog/<slug> && cp blog/post-template.html blog/<slug>/index.html`
 3. **Fill it in.** Replace every `{{...}}` placeholder, including the title, description, slug, dates and photo in the `<head>`. Then delete the `<meta name="robots" content="noindex">` line and the instruction comments. `grep -n '{{' blog/<slug>/index.html` should print nothing.
-   - Keep the closing launch-list line and button as they are.
+   - **Number:** one more than the newest letter on the blog index.
+   - **Pull quote:** cut the sentence out of its paragraph and put the `pull-quote` block right after that paragraph, so it isn't printed twice.
+   - **Keep reading:** the new post is the newest, so its two cards are the two letters before it.
+   - Keep the "Love, Cameron" sign-off and the P.S. as they are.
    - Link to post 1 (/blog/why-i-built-call-ur-mom/) near the top or bottom.
 4. **Add the photo** to `blog/<slug>/`. The repo is public, so remove its location first: export it from Photos with Location Information turned off, or in Preview use Tools > Show Inspector > GPS > Remove Location Info. Resize it with `sips -Z 1600 blog/<slug>/photo.jpg`, check `mdls -name kMDItemLatitude blog/<slug>/photo.jpg` prints `(null)`, and set the `<img>` width and height to the size `sips -g pixelWidth -g pixelHeight` reports. For a phone screenshot, add `class="phone-shot"` to the `<figure>` so it shows at phone size instead of the full column width. For a tall (portrait) photo, use `class="portrait"`, which caps it at 480px wide. For a before-and-after pair, put both `<img>`s in a `<div class="pair">` inside one `<figure>`: side by side on wider screens, stacked on phones.
-5. **List it on the blog index.** In `blog/index.html`, copy the commented example entry into the `<ol class="post-list">`, newest first. Use the post's title, date and description.
-6. **Add it to `sitemap.xml`:**
+5. **Update the blog index** (`blog/index.html`):
+   - Move the current featured letter to the top of "Earlier letters", using the commented example card: its number, short date (`Nov 29`), title and excerpt.
+   - Put the new post in the featured card: number, full date, title, excerpt, and both links.
+6. **Update the previous newest post's Keep reading cards.** It used to show the two letters before it. Now it shows the new post as "Next · No. N" and the letter before it as "Previous · No. N".
+7. **Add it to `sitemap.xml`:**
    ```xml
    <url><loc>https://call-ur-mom.com/blog/<slug>/</loc><lastmod>YYYY-MM-DD</lastmod></url>
    ```
    If you later edit a post, update its `<lastmod>`.
-7. **Preview** with `python3 -m http.server`, check the post at phone width, then open a PR. The post goes live when the PR merges.
+8. **Preview** with `python3 -m http.server`, check the post and the blog index at phone width, then open a PR. The post goes live when the PR merges.
