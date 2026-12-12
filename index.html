@@ -52,6 +52,14 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "Is it only for calling my mom?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Add anyone from your Contacts: parents, grandparents, siblings, or friends who moved away. The free trial covers up to 3 people, and Premium keeps up to 10."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "How does the lock work?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -71,7 +79,7 @@
       "name": "Can the app see my calls, contacts or messages?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Only what it needs, and it keeps that on your iPhone. It can tell whether a call you start from the app connected, but iOS never gives it your call history or your messages, or tells it who you called. With your permission it reads your contacts so you can pick people, and saves only the ones you add."
+        "text": "It reads your contacts, with your permission, and never your call history or messages. You pick people from your contacts, and the app keeps only the ones you add, on your iPhone. iOS doesn't let apps read your call history, so a call you make outside call-ur-mom is one you log yourself. When you start a call from the app, iOS tells it only whether the call connected."
       }
     },
     {
@@ -92,18 +100,10 @@
     },
     {
       "@type": "Question",
-      "name": "Is it only for calling my mom?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Add anyone from your Contacts: parents, grandparents, siblings, or friends who moved away. The free trial covers up to 3 people, and Premium keeps up to 10."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "When does it launch?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Early 2027, on the App Store. Join the list and we'll send you one email when it's out."
+        "text": "As soon as we can. call-ur-mom is in App Store review now. Join the list and we'll send you one email when it's out."
       }
     }
   ]
@@ -195,6 +195,19 @@
 .faq{padding-top:var(--band);padding-bottom:var(--band);display:flex;flex-direction:column;gap:40px}
 .faq h3{margin:0}
 .faq-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px 40px}
+/* Each question is a <details>: the whole question line is the toggle, at least 44px tall */
+.faq-item{display:block;padding-top:8px}
+.faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:4px 0;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::marker{content:""}
+.faq-item summary:focus-visible{outline:2px solid var(--coral-bright);outline-offset:4px;border-radius:4px}
+.faq-chevron{color:var(--muted-on-ink);transition:transform .2s}
+.faq-item summary:hover .faq-chevron{color:var(--cream)}
+.faq-item[open] .faq-chevron{transform:rotate(180deg)}
+.faq-item .step-text{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.faq-chevron{transition:none}}
+/* Phones: answers start collapsed, so the questions sit closer together */
+@media (max-width:639px){.faq-list{row-gap:8px}}
 .from-blog{padding-top:0;padding-bottom:0}
 .from-blog .how-intro a{padding:12px 0;color:var(--cream);text-underline-offset:3px}
 /* Each card is one link: the title's link stretches over the whole card */
@@ -331,39 +344,52 @@
         <h2 class="how-title" id="faq-title">Questions, answered.</h2>
         <p class="how-intro">How the lock works, what the app can see, and what it costs.</p>
       </div>
-      <!-- The FAQPage data in <head> repeats these questions and answers word for word. Change both together. -->
+      <!-- The FAQPage data in <head> repeats these questions and answers word for word, in the same order. Change both together. -->
       <div class="faq-list">
-        <div class="step">
-          <h3 class="step-title">How does the lock work?</h3>
-          <p class="step-text">At call time, the apps you choose lock until you call. Call from the app and confirm the call when you come back, or log a phone call, FaceTime call or visit you already had, and your apps unlock. The lock is built on Apple's Screen Time, and you can turn it off to keep just the reminders.</p>
-        </div>
-        <div class="step">
-          <h3 class="step-title">What if there's an emergency, or I really need my phone?</h3>
-          <p class="step-text">You're never stuck. During a lock you can snooze it for 15 minutes (3 times per call time unless you change it in Settings), skip today (just not twice in a row), or log a call you already made. Apps already on your Always allowed list stay open during a lock.</p>
-        </div>
-        <div class="step">
-          <h3 class="step-title">Can the app see my calls, contacts or messages?</h3>
-          <p class="step-text">Only what it needs, and it keeps that on your iPhone. It can tell whether a call you start from the app connected, but iOS never gives it your call history or your messages, or tells it who you called. With your permission it reads your contacts so you can pick people, and saves only the ones you add.</p>
-        </div>
-        <div class="step">
-          <h3 class="step-title">How much does it cost?</h3>
-          <p class="step-text">call-ur-mom is free for 3 months with up to 3 people. After that, Premium is $2.99 a month or $29.99 a year in the US, and keeps up to 10 people. Apple bills it through the App Store, and you can cancel any time.</p>
-        </div>
-        <div class="step">
-          <h3 class="step-title">Which iPhones does it work on?</h3>
-          <p class="step-text">Any iPhone running iOS 17 or later. call-ur-mom is an iPhone app.</p>
-        </div>
-        <div class="step">
-          <h3 class="step-title">Is it only for calling my mom?</h3>
+        <details class="step faq-item">
+          <summary><h3 class="step-title">Is it only for calling my mom?</h3><svg class="icon faq-chevron" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
           <p class="step-text">No. Add anyone from your Contacts: parents, grandparents, siblings, or friends who moved away. The free trial covers up to 3 people, and Premium keeps up to 10.</p>
-        </div>
-        <div class="step">
-          <h3 class="step-title">When does it launch?</h3>
-          <p class="step-text">Early 2027, on the App Store. Join the list and we'll send you one email when it's out.</p>
-        </div>
+        </details>
+        <details class="step faq-item">
+          <summary><h3 class="step-title">How does the lock work?</h3><svg class="icon faq-chevron" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+          <p class="step-text">At call time, the apps you choose lock until you call. Call from the app and confirm the call when you come back, or log a phone call, FaceTime call or visit you already had, and your apps unlock. The lock is built on Apple's Screen Time, and you can turn it off to keep just the reminders.</p>
+        </details>
+        <details class="step faq-item">
+          <summary><h3 class="step-title">What if there's an emergency, or I really need my phone?</h3><svg class="icon faq-chevron" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+          <p class="step-text">You're never stuck. During a lock you can snooze it for 15 minutes (3 times per call time unless you change it in Settings), skip today (just not twice in a row), or log a call you already made. Apps already on your Always allowed list stay open during a lock.</p>
+        </details>
+        <details class="step faq-item">
+          <summary><h3 class="step-title">Can the app see my calls, contacts or messages?</h3><svg class="icon faq-chevron" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+          <p class="step-text">It reads your contacts, with your permission, and never your call history or messages. You pick people from your contacts, and the app keeps only the ones you add, on your iPhone. iOS doesn't let apps read your call history, so a call you make outside call-ur-mom is one you log yourself. When you start a call from the app, iOS tells it only whether the call connected.</p>
+        </details>
+        <details class="step faq-item">
+          <summary><h3 class="step-title">How much does it cost?</h3><svg class="icon faq-chevron" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+          <p class="step-text">call-ur-mom is free for 3 months with up to 3 people. After that, Premium is $2.99 a month or $29.99 a year in the US, and keeps up to 10 people. Apple bills it through the App Store, and you can cancel any time.</p>
+        </details>
+        <details class="step faq-item">
+          <summary><h3 class="step-title">Which iPhones does it work on?</h3><svg class="icon faq-chevron" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+          <p class="step-text">Any iPhone running iOS 17 or later. call-ur-mom is an iPhone app.</p>
+        </details>
+        <details class="step faq-item">
+          <summary><h3 class="step-title">When does it launch?</h3><svg class="icon faq-chevron" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+          <p class="step-text">As soon as we can. call-ur-mom is in App Store review now. Join the list and we'll send you one email when it's out.</p>
+        </details>
       </div>
     </div>
   </section>
+  <script>
+    /* Answers start open on wider screens and collapsed on phones (blog.css's 639px breakpoint).
+       Runs before first paint, so the page doesn't flash. Closed answers stay in the page for crawlers. */
+    (function () {
+      var phone = window.matchMedia('(max-width: 639px)');
+      var items = document.querySelectorAll('#faq details');
+      function setOpen() {
+        for (var i = 0; i < items.length; i++) items[i].open = !phone.matches;
+      }
+      setOpen();
+      phone.addEventListener('change', setOpen);
+    })();
+  </script>
 
   <section aria-labelledby="from-blog-title">
     <div class="wrap faq from-blog">
