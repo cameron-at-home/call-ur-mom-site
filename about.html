@@ -31,7 +31,7 @@
       "@id": "https://call-ur-mom.com/about.html#cameron",
       "name": "Cameron",
       "url": "https://call-ur-mom.com/about.html",
-      "image": "https://call-ur-mom.com/blog/cameron.jpg",
+      "image": "https://call-ur-mom.com/blog/cameron-portrait.jpg",
       "description": "Cameron is building call-ur-mom, an iPhone app that locks your apps until you call the people you love, and writes Letters home, its blog.",
       "sameAs": ["https://www.linkedin.com/in/cameron-korb-254a30a3/"]
     }
@@ -58,15 +58,18 @@
       </nav>
     </div>
   </header>
-  <main class="letters-article">
+  <main class="letters-article about-page">
     <article class="letter letter-page">
       <span class="stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.6 4.5c2.2 0 3.6 1.3 4.4 2.6.8-1.3 2.2-2.6 4.4-2.6 3.6 0 5.7 3.8 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
-      <header class="letter-head">
-        <h1>Hi, I'm Cameron</h1>
-        <p class="byline"><img class="avatar" src="/blog/cameron.jpg" alt="Cameron" width="48" height="48"><span>I'm building call-ur-mom, and I write <a href="/blog/">Letters home</a>, its blog.</span></p>
-      </header>
-
-      <p class="lead">call-ur-mom is an iPhone app that reminds you to call the people you love, and locks the apps you pick until you do. I built it to help me call my mom (and everyone else) more.</p>
+      <!-- The portrait sits beside the heading and lead on wider screens, and between them on phones (blog.css) -->
+      <div class="about-intro">
+        <header class="letter-head">
+          <h1>Hi, I'm Cameron</h1>
+          <p class="byline"><span>I'm building call-ur-mom, and I write <a href="/blog/">Letters home</a>, its blog.</span></p>
+        </header>
+        <img class="about-portrait" src="/blog/cameron-portrait.jpg" alt="Cameron, the founder of call-ur-mom, smiling outdoors in a blue checked blazer" width="800" height="1000" fetchpriority="high">
+        <p class="lead">call-ur-mom is an iPhone app that reminds you to call the people you love, and locks the apps you pick until you do. I built it to help me call my mom (and everyone else) more.</p>
+      </div>
 
       <h2>The people I keep meaning to call</h2>
       <p>I'm from a family of seven. I have four siblings, my parents, and grandparents on both sides. Add in aunts, uncles, cousins, and friends from every stage of my life, and that's a lot of people I love. Almost all of them live far away.</p>
