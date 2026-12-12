@@ -2,17 +2,20 @@
 
 Static marketing site for [call-ur-mom.com](https://call-ur-mom.com), served by GitHub Pages.
 
-- `index.html`: landing page (static port of the home page design from Claude Design)
+- `index.html`: landing page (static port of the home page design from Claude Design). Near the end it has a FAQ, whose questions and answers are repeated word for word in the FAQPage data in its `<head>` (change both together, and only to say what the shipped app, `privacy.html` and `terms.html` say), and a "From the blog" section with the three newest letters
+- `about.html`: the about page for Cameron, who writes the blog. Every post's byline links here, and its Person data (`https://call-ur-mom.com/about.html#cameron`) is the `author` in each post's BlogPosting data. Its LinkedIn link is the Person's `sameAs`
 - `privacy.html`: privacy policy for the iOS app
 - `terms.html`: terms of use for the iOS app (Apple's standard EULA plus subscription, free-trial and invite terms)
 - `support.html`: the support page, at /support for the App Store listing's support URL: contacting us, the subscription, deleting your account and invites. Every page's Support link goes here
-- `blog/index.html`: the blog index ("Letters home"), at /blog/: the newest letter as a featured card, then every earlier letter as a card
+- `blog/index.html`: the blog index ("Letters home"), at /blog/: the newest letter as a featured card, then every earlier letter as a card. Its Blog data in `<head>` lists every post
+- `blog/feed.xml`: the blog's RSS feed, newest first. Every page except Privacy, invite and 404 links it in `<head>` with `<link rel="alternate" type="application/rss+xml">`
 - `blog/post-template.html`: the page every new post starts from (not linked or indexed)
 - `blog/<slug>/index.html`: one folder per post, so its URL is /blog/<slug>/
 - `blog/cameron.jpg`: the author photo shown next to "Love, Cameron" and in each post's byline
 - `blog.css`: the blog's light paper theme (Fraunces headings, letter cards, stamp), loaded only by blog pages after `site.css`. Blog pages are light only, while the rest of the site is dark
 - `fonts/`: Fraunces, self-hosted (Latin subset, roman and italic) under the SIL Open Font License in `fonts/OFL.txt`. Don't load it from Google Fonts, which would send each visitor's IP address to Google
-- `site.css`: tokens, buttons, header, footer and the Privacy, Terms, Support and 404 page styles shared by every page
+- `site.css`: tokens, buttons, header, footer and the Privacy, Terms, Support, About and 404 page styles shared by every page
+- **Footer:** every page's footer links the Blog, About, Privacy policy, Terms of Use and Support pages, and the company's Instagram, TikTok and Facebook accounts (the same ones as the Organization `sameAs` on the home page). Each social link has an aria-label such as "call-ur-mom on Instagram". Change all the footers together
 - `sitemap.xml` and `robots.txt`: tell search engines which pages exist
 - `404.html`: the page GitHub Pages shows for any address that doesn't exist
 - `invite.html` and `invite.js`: the invite page at /invite?code=K7Q4MZ that invite links open when the app isn't installed. It shows a code only when it has the server's format (6 characters from `23456789ABCDEFGHJKMNPQRSTUVWXYZ`), and otherwise shows just the App Store button. Not in the sitemap, and marked noindex
@@ -35,16 +38,21 @@ Posts are letters, numbered in the order they went live: No. 1 is the oldest. Ea
    - **Number:** one more than the newest letter on the blog index.
    - **Pull quote:** cut the sentence out of its paragraph and put the `pull-quote` block right after that paragraph, so it isn't printed twice.
    - **Keep reading:** the new post is the newest, so its two cards are the two letters before it.
+   - **Dates:** set `datePublished`, `article:published_time` and the `<time>` to the day it goes live. `dateModified` and `article:modified_time` start as the same day. Change them only when the post's words change later, not for markup-only edits, and bump its sitemap `<lastmod>` with them.
+   - The author, breadcrumb and feed tags are already in the template, and the same `{{...}}` placeholders fill in the breadcrumb's title and URL.
    - Keep the "Love, Cameron" sign-off and the P.S. as they are.
    - Link to post 1 (/blog/why-i-built-call-ur-mom/) near the top or bottom.
 4. **Add the photo** to `blog/<slug>/`. The repo is public, so remove its location first: export it from Photos with Location Information turned off, or in Preview use Tools > Show Inspector > GPS > Remove Location Info. Resize it with `sips -Z 1600 blog/<slug>/photo.jpg`, check `mdls -name kMDItemLatitude blog/<slug>/photo.jpg` prints `(null)`, and set the `<img>` width and height to the size `sips -g pixelWidth -g pixelHeight` reports. For a phone screenshot, add `class="phone-shot"` to the `<figure>` so it shows at phone size instead of the full column width. For a tall (portrait) photo, use `class="portrait"`, which caps it at 480px wide. For a before-and-after pair, put both `<img>`s in a `<div class="pair">` inside one `<figure>`: side by side on wider screens, stacked on phones.
 5. **Update the blog index** (`blog/index.html`):
    - Move the current featured letter to the top of "Earlier letters", using the commented example card: its number, short date (`Nov 29`), title and excerpt.
    - Put the new post in the featured card: number, full date, title, excerpt, and both links.
+   - Add the post to the top of `blogPost` in the Blog data in `<head>`: headline, URL, `datePublished` and the author reference, like the others.
 6. **Update the previous newest post's Keep reading cards.** It used to show the two letters before it. Now it shows the new post as "Next · No. N" and the letter before it as "Previous · No. N".
-7. **Add it to `sitemap.xml`:**
+7. **Add it to the feed** (`blog/feed.xml`): copy an `<item>` to the top of the list, with the title, link, the same URL as the `guid`, the publish date as `pubDate` at 12:00 UTC (e.g. `Sun, 29 Nov 2026 12:00:00 +0000`, with the right weekday), and the post's meta description as the `description`.
+8. **Update the home page's "From the blog"** (`index.html`): the new post becomes the first card (it keeps `step-first`), and the oldest of the three cards drops off. Each card has the full date, title, link and the excerpt from the blog index.
+9. **Add it to `sitemap.xml`:**
    ```xml
    <url><loc>https://call-ur-mom.com/blog/<slug>/</loc><lastmod>YYYY-MM-DD</lastmod></url>
    ```
-   If you later edit a post, update its `<lastmod>`.
-8. **Preview** with `python3 -m http.server`, check the post and the blog index at phone width, then open a PR. The post goes live when the PR merges.
+   Then bump the `<lastmod>` of `/` and `/blog/` to the same day, since both now show the new post. If you later edit a post's words, update its `<lastmod>` and `dateModified`. Markup-only changes don't bump either, or Google stops trusting `lastmod`.
+10. **Preview** with `python3 -m http.server`, check the post and the blog index at phone width, then open a PR. The post goes live when the PR merges.

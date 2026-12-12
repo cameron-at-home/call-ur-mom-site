@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://call-ur-mom.com/</loc></url>
-  <url><loc>https://call-ur-mom.com/blog/</loc></url>
+  <url><loc>https://call-ur-mom.com/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://call-ur-mom.com/blog/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://call-ur-mom.com/blog/why-i-built-call-ur-mom/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://call-ur-mom.com/blog/why-reminders-never-worked/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://call-ur-mom.com/blog/people-i-keep-meaning-to-call/</loc><lastmod>2026-12-12</lastmod></url>
@@ -10,4 +10,5 @@
   <url><loc>https://call-ur-mom.com/privacy.html</loc></url>
   <url><loc>https://call-ur-mom.com/terms.html</loc></url>
   <url><loc>https://call-ur-mom.com/support.html</loc></url>
+  <url><loc>https://call-ur-mom.com/about.html</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>
