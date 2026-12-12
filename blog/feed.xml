@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Letters home</title>
+    <link>https://call-ur-mom.com/blog/</link>
+    <atom:link href="https://call-ur-mom.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Dear Mom, I'll call on Sunday. A blog about keeping that promise, the weeks I didn't, and the people I'm getting better at calling.</description>
+    <language>en-us</language>
+    <copyright>© 2026 Call Ur Mom LLC</copyright>
+    <!-- Newest first. Each pubDate is the post's publish date at 12:00 UTC, so it reads as the same day in every US time zone. -->
+    <item>
+      <title>Screen time apps won. Now what?</title>
+      <link>https://call-ur-mom.com/blog/screen-time-apps-won-now-what/</link>
+      <guid isPermaLink="true">https://call-ur-mom.com/blog/screen-time-apps-won-now-what/</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Cameron</dc:creator>
+      <description>I went from a couple of hours a day on social media to under 10 minutes with a screen time app. Blocking works. Here's what I think comes next.</description>
+    </item>
+    <item>
+      <title>I'm bad at keeping in touch with friends who moved away</title>
+      <link>https://call-ur-mom.com/blog/keeping-in-touch-with-friends-who-moved-away/</link>
+      <guid isPermaLink="true">https://call-ur-mom.com/blog/keeping-in-touch-with-friends-who-moved-away/</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Cameron</dc:creator>
+      <description>I'm usually the friend who moved away. Every friendship that's faded for me faded the same way: nobody did anything wrong, we just stopped calling.</description>
+    </item>
+    <item>
+      <title>Why reminders never worked for me (and what did)</title>
+      <link>https://call-ur-mom.com/blog/why-reminders-never-worked/</link>
+      <guid isPermaLink="true">https://call-ur-mom.com/blog/why-reminders-never-worked/</guid>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Cameron</dc:creator>
+      <description>Reminders, calendar events and resolutions never got me to call my parents. They come at the wrong time, cost nothing to ignore, and forget every call.</description>
+    </item>
+    <item>
+      <title>The people I keep meaning to call</title>
+      <link>https://call-ur-mom.com/blog/people-i-keep-meaning-to-call/</link>
+      <guid isPermaLink="true">https://call-ur-mom.com/blog/people-i-keep-meaning-to-call/</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Cameron</dc:creator>
+      <description>I come from a family of seven, with grandparents, cousins and old friends far away. I call one of them regularly. Here's my list, and why each one slips.</description>
+    </item>
+    <item>
+      <title>Why I built an app that locks my phone until I call my mom</title>
+      <link>https://call-ur-mom.com/blog/why-i-built-call-ur-mom/</link>
+      <guid isPermaLink="true">https://call-ur-mom.com/blog/why-i-built-call-ur-mom/</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
+      <dc:creator>Cameron</dc:creator>
+      <description>I'm good at building habits, except calling my mom and the family who live far away. So I built an app that locks my apps until I call.</description>
+    </item>
+  </channel>
+</rss>
