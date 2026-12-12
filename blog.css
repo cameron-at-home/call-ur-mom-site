@@ -1,4 +1,4 @@
-/* Blog pages only ("Letters home"): a light paper look with Fraunces headings. Load after site.css. */
+/* Blog pages and the about page ("Letters home"): a light paper look with Fraunces headings. Load after site.css. */
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2')}
 @font-face{font-family:'Fraunces';font-style:italic;font-weight:400 600;font-display:swap;src:url(/fonts/fraunces-italic-latin.woff2) format('woff2')}
 
@@ -25,6 +25,7 @@ a:hover{color:var(--charcoal)}
 .site-footer{border-top-color:var(--paper-rule)}
 .footer-row{color:var(--muted-on-white)}
 .footer-row a{color:var(--coral-deep)}
+.social-link:hover{background:var(--sand)}
 
 .btn-charcoal{background:var(--charcoal);color:var(--white)}
 .btn-charcoal:hover{color:var(--white)}
@@ -92,7 +93,8 @@ a:hover{color:var(--charcoal)}
 .letter-head{display:flex;flex-direction:column;gap:20px;padding-bottom:28px;border-bottom:1px dashed var(--dashed-rule)}
 .letter-head h1{max-width:600px;font-family:var(--serif);font-size:clamp(38px,5vw,56px);line-height:1.04;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 .byline{display:flex;align-items:center;gap:12px;font-size:15px;line-height:20px;color:var(--muted-on-white)}
-.byline strong{color:var(--charcoal);font-weight:600}
+/* The author's name links to the about page. The inline padding grows its tap target to 44px without moving the line. */
+.byline a{padding:13px 0;color:var(--charcoal);font-weight:600;text-decoration-color:var(--coral);text-underline-offset:3px}
 .letter-page>p,.letter-page li{font-size:19px;line-height:32px;color:var(--body-text);text-wrap:pretty}
 .letter-page .lead{font-family:var(--serif);font-size:24px;line-height:36px;color:var(--charcoal)}
 .letter-page h2{margin-top:16px;font-family:var(--serif);font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.015em}
@@ -117,6 +119,20 @@ a:hover{color:var(--charcoal)}
 .ps-inline .btn{padding:0 28px}
 .keep-reading{margin-top:56px;display:flex;flex-direction:column;gap:20px;--card-min:340px}
 .keep-reading .card-title{font-size:24px;line-height:30px}
+
+/* About page: a large portrait beside the heading and lead on wider screens, between them on phones */
+.about-page{max-width:1040px}
+.about-intro{display:flex;flex-direction:column;gap:22px}
+.letter-page img.about-portrait{width:min(100%,420px);margin:0}
+@media (min-width:900px){
+  .about-intro{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto 1fr;grid-template-areas:"head photo" "lead photo";gap:28px 56px;align-items:start}
+  .about-intro .letter-head{grid-area:head}
+  .about-intro .lead{grid-area:lead}
+  /* Starts below the stamp in the card's corner */
+  .letter-page img.about-portrait{grid-area:photo;width:100%;margin-top:48px}
+  /* The card is wider than a post's, so the text under the intro keeps a post's line length */
+  .about-page .letter-page>p,.about-page .letter-page>h2{max-width:640px}
+}
 
 /* Phones: a smaller stamp, and room beside it so the date and title don't run under it */
 @media (max-width:639px){

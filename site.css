@@ -49,6 +49,11 @@ h1,h2,p,ol{margin:0}
 .site-footer{border-top:1px solid var(--ink-rule)}
 .footer-row{padding-top:11px;padding-bottom:27px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;font-size:13px;line-height:18px;color:var(--muted-on-ink)}
 .footer-row a{display:inline-flex;align-items:center;min-height:44px;color:var(--cream)}
+/* Social icons: 44px squares, pulled out by their padding so the glyphs line up with the text */
+.footer-social{display:inline-flex;align-items:center;gap:4px;margin:0 -12px}
+.footer-row .social-link{justify-content:center;width:44px;height:44px;border-radius:12px}
+.social-link:hover{background:var(--ink-raised)}
+.social-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 
 /* Privacy, Terms, Support and 404 pages: one readable column. Blog pages use blog.css. */
 .legal,.not-found{padding-top:clamp(40px,6vw,64px);padding-bottom:var(--band)}
