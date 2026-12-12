@@ -120,18 +120,18 @@ a:hover{color:var(--charcoal)}
 .keep-reading{margin-top:56px;display:flex;flex-direction:column;gap:20px;--card-min:340px}
 .keep-reading .card-title{font-size:24px;line-height:30px}
 
-/* About page: a large portrait beside the heading and lead on wider screens, between them on phones */
+/* About page: a portrait beside the heading and lead from 640px, full width below the lead on phones */
 .about-page{max-width:1040px}
 .about-intro{display:flex;flex-direction:column;gap:22px}
-.letter-page img.about-portrait{width:min(100%,420px);margin:0}
-@media (min-width:900px){
-  .about-intro{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto 1fr;grid-template-areas:"head photo" "lead photo";gap:28px 56px;align-items:start}
+.letter-page img.about-portrait{width:100%;margin:0}
+/* The card is wider than a post's, so the text under the intro keeps a post's line length */
+.about-page .letter-page>p,.about-page .letter-page>h2{max-width:640px}
+@media (min-width:640px){
+  .about-intro{display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,30vw,320px);grid-template-rows:auto 1fr;grid-template-areas:"head photo" "lead photo";gap:24px clamp(28px,4vw,56px);align-items:start}
   .about-intro .letter-head{grid-area:head}
   .about-intro .lead{grid-area:lead}
   /* Starts below the stamp in the card's corner */
-  .letter-page img.about-portrait{grid-area:photo;width:100%;margin-top:48px}
-  /* The card is wider than a post's, so the text under the intro keeps a post's line length */
-  .about-page .letter-page>p,.about-page .letter-page>h2{max-width:640px}
+  .letter-page img.about-portrait{grid-area:photo;margin-top:clamp(72px,calc(140px - 6vw),96px)}
 }
 
 /* Phones: a smaller stamp, and room beside it so the date and title don't run under it */

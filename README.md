@@ -3,7 +3,7 @@
 Static marketing site for [call-ur-mom.com](https://call-ur-mom.com), served by GitHub Pages.
 
 - `index.html`: landing page (static port of the home page design from Claude Design). Near the end it has a FAQ, whose questions and answers are repeated word for word in the FAQPage data in its `<head>` (change both together, and only to say what the shipped app, `privacy.html` and `terms.html` say), and a "From the blog" section with the three newest letters
-- `about.html`: the about page for Cameron, who writes the blog. It uses the blog's "Letters home" look (`blog.css`): a letter card with the byline photo and serif headings. Every post's byline links here, and its Person data (`https://call-ur-mom.com/about.html#cameron`) is the `author` in each post's BlogPosting data. Its LinkedIn link is the Person's `sameAs`
+- `about.html`: the about page for Cameron, who writes the blog. It uses the blog's "Letters home" look (`blog.css`): a letter card with serif headings and a large portrait (`blog/cameron-portrait.jpg`) beside the heading and intro from 640px, or full width below the intro on phones. Every post's byline links here, and its Person data (`https://call-ur-mom.com/about.html#cameron`) is the `author` in each post's BlogPosting data. Its LinkedIn link is the Person's `sameAs`
 - `privacy.html`: privacy policy for the iOS app
 - `terms.html`: terms of use for the iOS app (Apple's standard EULA plus subscription, free-trial and invite terms)
 - `support.html`: the support page, at /support for the App Store listing's support URL: contacting us, the subscription, deleting your account and invites. Every page's Support link goes here
