@@ -92,7 +92,8 @@ a:hover{color:var(--charcoal)}
 .letter-head{display:flex;flex-direction:column;gap:20px;padding-bottom:28px;border-bottom:1px dashed var(--dashed-rule)}
 .letter-head h1{max-width:600px;font-family:var(--serif);font-size:clamp(38px,5vw,56px);line-height:1.04;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
 .byline{display:flex;align-items:center;gap:12px;font-size:15px;line-height:20px;color:var(--muted-on-white)}
-.byline strong{color:var(--charcoal);font-weight:600}
+/* The author's name links to the about page. The inline padding grows its tap target to 44px without moving the line. */
+.byline a{padding:12px 0;color:var(--charcoal);font-weight:600;text-decoration-color:var(--coral);text-underline-offset:3px}
 .letter-page>p,.letter-page li{font-size:19px;line-height:32px;color:var(--body-text);text-wrap:pretty}
 .letter-page .lead{font-family:var(--serif);font-size:24px;line-height:36px;color:var(--charcoal)}
 .letter-page h2{margin-top:16px;font-family:var(--serif);font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.015em}

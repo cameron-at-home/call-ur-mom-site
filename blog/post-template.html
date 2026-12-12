@@ -7,8 +7,9 @@
      lowercase words joined by hyphens, e.g. blog/why-i-built-call-ur-mom/index.html.
   2. Replace every {{...}} placeholder. `grep -n '{{' blog/<slug>/index.html` should print nothing.
   3. Delete the robots noindex line below and these comments.
-  4. Add the post to blog/index.html and sitemap.xml, and update the Keep reading cards
-     on the previous newest post.
+  4. Add the post to blog/index.html (cards and Blog data), blog/feed.xml, the home page's
+     "From the blog" cards and sitemap.xml, and update the Keep reading cards on the previous
+     newest post.
 
   Title: under about 60 characters, using the words people search for.
   Description: one or two sentences, under about 155 characters. It shows under the title
@@ -16,6 +17,9 @@
   Excerpt: one short line from the opening, shown on the letter cards (blog index and
   Keep reading). It also sits at the top of the post's Notion page.
   Pull quote: one sentence from the post, also at the top of its Notion page.
+  Dates: {{YYYY-MM-DD}} is the day the post goes live. {{Last changed YYYY-MM-DD}} is the day its
+  words last changed, so it starts as the same date. Change it (and the post's sitemap lastmod)
+  only when the post's content changes, not for markup-only edits.
 -->
 <html lang="en">
 <head>
@@ -33,6 +37,7 @@
   <meta property="og:image" content="https://call-ur-mom.com/blog/{{slug}}/{{photo.jpg}}">
   <meta property="og:image:alt" content="{{Photo description}}">
   <meta property="article:published_time" content="{{YYYY-MM-DD}}">
+  <meta property="article:modified_time" content="{{Last changed YYYY-MM-DD}}">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -42,11 +47,31 @@
     "description": "{{Description}}",
     "image": "https://call-ur-mom.com/blog/{{slug}}/{{photo.jpg}}",
     "datePublished": "{{YYYY-MM-DD}}",
-    "author": {"@type": "Person", "name": "Cameron", "image": "https://call-ur-mom.com/blog/cameron.jpg"},
+    "dateModified": "{{Last changed YYYY-MM-DD}}",
+    "author": {
+      "@type": "Person",
+      "@id": "https://call-ur-mom.com/about.html#cameron",
+      "name": "Cameron",
+      "url": "https://call-ur-mom.com/about.html",
+      "image": "https://call-ur-mom.com/blog/cameron.jpg",
+      "sameAs": ["https://www.linkedin.com/in/cameron-korb-254a30a3/"]
+    },
     "publisher": {"@type": "Organization", "name": "Call Ur Mom LLC", "url": "https://call-ur-mom.com/"},
     "mainEntityOfPage": "https://call-ur-mom.com/blog/{{slug}}/"
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://call-ur-mom.com/"},
+      {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://call-ur-mom.com/blog/"},
+      {"@type": "ListItem", "position": 3, "name": "{{Post title}}", "item": "https://call-ur-mom.com/blog/{{slug}}/"}
+    ]
+  }
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="Letters home" href="/blog/feed.xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -75,7 +100,7 @@
         <!-- The letter's number: one more than the newest post on the blog index. -->
         <p class="letter-meta"><span class="letter-no">No. {{N}}</span><time datetime="{{YYYY-MM-DD}}">{{Month D, YYYY}}</time></p>
         <h1>{{Post title}}</h1>
-        <p class="byline"><img class="avatar" src="/blog/cameron.jpg" alt="" width="48" height="48"><span>By <strong>Cameron</strong>, building call-ur-mom</span></p>
+        <p class="byline"><img class="avatar" src="/blog/cameron.jpg" alt="" width="48" height="48"><span>By <a href="/about.html" rel="author">Cameron</a>, building call-ur-mom</span></p>
       </header>
 
       <!-- The first paragraph is the larger serif lead. -->
