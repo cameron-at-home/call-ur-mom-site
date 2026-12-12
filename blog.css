@@ -25,6 +25,7 @@ a:hover{color:var(--charcoal)}
 .site-footer{border-top-color:var(--paper-rule)}
 .footer-row{color:var(--muted-on-white)}
 .footer-row a{color:var(--coral-deep)}
+.social-link:hover{background:var(--sand)}
 
 .btn-charcoal{background:var(--charcoal);color:var(--white)}
 .btn-charcoal:hover{color:var(--white)}
