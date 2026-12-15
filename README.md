@@ -38,7 +38,7 @@ Posts are letters, numbered in the order they went live: No. 1 is the oldest. Ea
    - **Number:** one more than the newest letter on the blog index.
    - **Pull quote:** cut the sentence out of its paragraph and put the `pull-quote` block right after that paragraph, so it isn't printed twice.
    - **Keep reading:** the new post is the newest, so its two cards are the two letters before it.
-   - **Dates:** set `datePublished`, `article:published_time` and the `<time>` to the day it goes live. `dateModified` and `article:modified_time` start as the same day. Change them only when the post's words change later, not for markup-only edits, and bump its sitemap `<lastmod>` with them.
+   - **Dates:** set `datePublished`, `article:published_time` and the `<time>` to the day it goes live. Everything except the `<time>` also needs a time and timezone, at 12:00 UTC like the feed (e.g. `2026-11-29T12:00:00+00:00`), or Google's Rich Results Test warns. `dateModified` and `article:modified_time` start as the same day. Change them only when the post's words change later, not for markup-only edits, and bump its sitemap `<lastmod>` with them.
    - The author, breadcrumb and feed tags are already in the template, and the same `{{...}}` placeholders fill in the breadcrumb's title and URL.
    - Keep the "Love, Cameron" sign-off and the P.S. as they are.
    - Link to post 1 (/blog/why-i-built-call-ur-mom/) near the top or bottom.
@@ -46,7 +46,7 @@ Posts are letters, numbered in the order they went live: No. 1 is the oldest. Ea
 5. **Update the blog index** (`blog/index.html`):
    - Move the current featured letter to the top of "Earlier letters", using the commented example card: its number, short date (`Nov 29`), title and excerpt.
    - Put the new post in the featured card: number, full date, title, excerpt, and both links.
-   - Add the post to the top of `blogPost` in the Blog data in `<head>`: headline, URL, `datePublished` and the author reference, like the others.
+   - Add the post to the top of `blogPost` in the Blog data in `<head>`: headline, URL, `datePublished` (with the time, as above) and the author reference, like the others.
 6. **Update the previous newest post's Keep reading cards.** It used to show the two letters before it. Now it shows the new post as "Next · No. N" and the letter before it as "Previous · No. N".
 7. **Add it to the feed** (`blog/feed.xml`): copy an `<item>` to the top of the list, with the title, link, the same URL as the `guid`, the publish date as `pubDate` at 12:00 UTC (e.g. `Sun, 29 Nov 2026 12:00:00 +0000`, with the right weekday), and the post's meta description as the `description`.
 8. **Update the home page's "From the blog"** (`index.html`): the new post becomes the first card (it keeps `step-first`), and the oldest of the three cards drops off. Each card has the full date, title, link and the excerpt from the blog index.
