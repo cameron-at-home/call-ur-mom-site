@@ -46,7 +46,8 @@ Each App Store link on the site carries a campaign name, and Apple counts the do
 | `web_home`, `web_home_footer` | the home page's top and bottom buttons |
 | `web_nav` | the nav's Download button, on every page |
 | `web_blog_index`, `web_support`, `web_404` | the button or link on that page |
-| `web_blog_<short name>` | a post's P.S. button: `why_built`, `keep_meaning`, `reminders`, `moved_away`, `screen_time` |
+| `web_blog_<short name>` | a post's P.S. button: `why_built`, `keep_meaning`, `reminders`, `moved_away`, `screen_time`, `launch` |
+| `web_blog_launch_top`, `web_blog_launch_mid` | the App Store badges at the top and middle of the launch post |
 | `web_invite` | the invite page |
 | `web_banner` | the Smart App Banner |
 | `utm_<source>_<campaign>` | anyone who arrived from an ad or post, as below |
