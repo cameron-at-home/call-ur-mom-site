@@ -122,6 +122,12 @@ a:hover{color:var(--charcoal)}
 .store-badge svg{flex:none;fill:currentColor}
 .store-small{display:block;font-size:11px;line-height:13px}
 .store-large{display:block;font-size:20px;line-height:24px;font-weight:600}
+/* From 1024px the badge sits to the right of the title; below that, where the stamp needs the room, it stays under the byline */
+@media (min-width:1024px){
+  .with-badge{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center}
+  .with-badge>*{grid-column:1}
+  .letter-page .with-badge .store-badge{grid-column:2;grid-row:2;align-self:center}
+}
 .app-card{margin:20px 0;padding:40px 24px;border-radius:20px;background:var(--coral-tint);display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
 .letter-page .app-card img.app-icon{width:88px;height:88px;margin:0;border-radius:20px}
 .app-card p{font-size:17px;line-height:26px;color:var(--body-text)}
