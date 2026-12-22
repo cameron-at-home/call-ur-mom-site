@@ -60,7 +60,7 @@ a:hover{color:var(--charcoal)}
 .card-excerpt{font-size:16px;line-height:24px;color:var(--muted-on-white)}
 .start-here .card-excerpt{color:var(--body-text)}
 
-/* The P.S. that asks readers to join the launch list */
+/* The P.S. that asks readers to download the app */
 .ps-label{font-family:var(--serif);font-style:italic;color:var(--coral-deep)}
 
 /* Blog index */
